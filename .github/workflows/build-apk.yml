@@ -26,10 +26,14 @@ jobs:
         with:
           channel: stable
 
-      - name: Install Android SDK components
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "ndk;28.2.13676358" "platforms;android-35" "platforms;android-36"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: |
+            platforms;android-35
+            platforms;android-36
+            ndk;28.2.13676358
 
       - name: Install dependencies
         run: flutter pub get
