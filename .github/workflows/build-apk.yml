@@ -27,13 +27,10 @@ jobs:
           channel: stable
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
-          packages: |
-            platforms;android-35
-            platforms;android-36
-            ndk;28.2.13676358
+          packages: 'platforms;android-35 platforms;android-36 ndk;28.2.13676358'
 
       - name: Install dependencies
         run: flutter pub get
